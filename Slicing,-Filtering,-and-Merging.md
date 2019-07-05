@@ -1,12 +1,32 @@
 # Slicing, Filtering and Merging Data
 
-Slicing Data\
-Filtering Data\
-Merging Data
+**Table of Contents**
+
+**[Slicing Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#slicing-data)**
+* [Selecting columns by label (column name)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-columns-by-label-column-name)
+* [Selecting columns by position](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-columns-by-position)
+* [Selecting a customized list of columns](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-a-customized-list-of-columns)
+* [Selecting rows by position](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-rows-by-position)
+* [Selecting rows by boolean conditions](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-rows-by-boolean-conditions)
+* [Slicing on Multiple Parameters](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#slicing-on-multiple-parameters)
+
+**[Filtering Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#filtering-data)**
+* [Selecting rows whose column values is not NA/ NaN](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-rows-whose-column-values-is-not-na-nan)
+* [Selecting rows where column value is one of the following: "x", "y" or "z" (a list)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-rows-where-column-value-is-one-of-the-following-x-y-or-z-a-list)
+
+**[Merging Dataframes (Dataframe concatenation and SQL joins)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#merging-dataframes-dataframe-concatenation-and-sql-joins)**
+* [Dataframe concatenation](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#dataframe-concatenation)
+* [Join two dataframes along rows](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#join-two-dataframes-along-rows)
+* [Join two dataframes along columns](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#join-two-dataframes-along-rows)
+* [Dataframe Merging (SQL Joins)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#dataframe-merging-sql-joins)
+* [Merge with Inner Join](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#merge-with-inner-join)
+* [Merge with Right Join](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#merge-with-right-join)
+
+
 
 `import pandas as pd`
 
-**The following table will be used for the examples:**
+**The following table will be used for the majority of the examples below:**
 
 `df.head(5)`
 
@@ -24,7 +44,7 @@ Merging Data
 
 ### Slicing Columns
 
-#### Selecting columns by label (column name):
+#### Selecting columns by label (column name)
 
 `df[['Country Name', 'Internet users', 'Income Group']]`
 
@@ -36,7 +56,7 @@ Merging Data
 | Albania              | 57.2           | Upper middle income |
 | United Arab Emirates | 88.0           | High income         |
 
-#### Selecting columns by position:
+#### Selecting columns by position
 * The iloc indexer for Pandas Dataframes is used for integer-location based indexing / selection by position.
 
 `df.iloc[:, 2] # returns as a series`
@@ -48,7 +68,7 @@ Merging Data
 | 12.877     |
 | 11.044     |
 
-#### Selecting a customized list of columns:
+#### Selecting a customized list of columns
 
 `df.iloc[:, [0,3,4]]`
 
@@ -66,7 +86,7 @@ The loc indexer can be used to either
 * Select rows by label/index 
 * Select rows with a boolean / conditional lookup
 
-#### Selecting rows by position:
+#### Selecting rows by position
 
 `df.loc[55:57]`
 
@@ -116,3 +136,110 @@ The loc indexer can be used to either
 
 ## Filtering Data
 
+### Selecting rows whose column values is not NA/ NaN
+
+`df[df.notnull()]`
+
+### Selecting rows where column value is one of the following: "x", "y" or "z" (a list)
+
+`country_list = ['Canada', 'Japan', 'South Africa', 'Germany']`\
+`df[df['Country Name'].isin(country_list)]`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|--------------|--------------|------------|----------------|---------------------|
+| Canada       | CAN          | 10.90      | 85.80          | High income         |
+| Germany      | DEU          | 8.50       | 84.17          | High income         |
+| Japan        | JPN          | 8.20       | 89.71          | High income         |
+| South Africa | ZAF          | 20.85      | 46.50          | Upper middle income |
+
+
+## Merging Dataframes (Dataframe concatenation and SQL joins)
+
+Here are example dataframes used for this section:
+
+`df_a`
+
+| subject_id | first_name | last_name | 
+|------------|------------|-----------|
+| 1          | Alex       | Anderson  |
+| 2          | Amy        | Ackerman  |
+| 3          | Allen      | Ali       |
+| 4          | Alice      | Aoni      |
+
+`df_b`
+
+| subject_id | first_name | last_name |
+|------------|------------|-----------|
+| 4          | Billy      | Bonder    |
+| 5          | Brian      | Black     |
+| 6          | Bran       | Balwner   |
+| 7          | Bryce      | Brice     |
+| 8          | Betty      | Btisan    |
+
+### Dataframe concatenation
+
+#### Join two dataframes along rows
+
+`pd.concate([df_a, df_b])`
+
+| subject_id | first_name | last_name |
+|------------|------------|-----------|
+| 1          | Alex       | Anderson  |
+| 2          | Amy        | Ackerman  |
+| 3          | Allen      | Ali       |
+| 4          | Alice      | Aoni      |
+| 5          | Ayoung     | Atiches   |
+| 4          | Billy      | Bonder    |
+| 5          | Brian      | Black     |
+| 6          | Bran       | Balwner   |
+| 7          | Bryce      | Brice     |
+| 8          | Betty      | Btisan    |
+
+#### Join two dataframes along columns
+
+`pd.concat([df_a, df_b], axis = 1)`
+
+| subject_id | first_name | last_name | subject_id | first_name | last_name |
+|------------|------------|-----------|------------|------------|-----------|
+| 1          | Alex       | Anderson  | 4          | Billy      | Bonder    |
+| 2          | Amy        | Ackerman  | 5          | Brian      | Black     |
+| 3          | Allen      | Ali       | 6          | Bran       | Balwner   |
+| 4          | Alice      | Aoni      | 7          | Bryce      | Brice     |
+| 5          | Ayoung     | Atiches   | 8          | Betty      | Btisan    |
+
+### Dataframe Merging (SQL Joins)
+
+The Pandas `pd.merge()` function works very similar to SQL joins.\
+[Pandas.merge Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.merge.html)
+
+The function takes the following parameters:
+`pd.merge(left_df, right_df, how='method', left_on='column_name', right_on='column_name')`
+
+Where:
+
+* **left_df**: Your left dataframe
+* **right_df**: Your right dataframe
+* **how**: The type of join you want to do (left, right, outer, inner)
+* **left_on**: The column on your left dataframe to join on
+* **right_on**: The column on your right dataframe to join on
+
+#### Merge with Inner Join
+
+`pd.merge(df_a, df_b, on='subject_id', how='inner')`
+
+| subject_id | first_name_x | last_name_x | first_name_y | last_name_y |
+|------------|--------------|-------------|--------------|-------------|
+| 4          | Alice        | Aoni        | Billy        | Bonder      |
+| 5          | Ayoung       | Atiches     | Brian        | Black       |
+
+##### Merge with Right Join
+
+`pd.merge(df_a, df_b, on='subject_id', how='right')`
+
+| subject_id | first_name_x | last_name_x | first_name_y | last_name_y |
+|------------|--------------|-------------|--------------|-------------|
+| 4          | Alice        | Aoni        | Billy        | Bonder      |
+| 5          | Ayoung       | Atiches     | Brian        | Black       |
+| 6          | NaN          | NaN         | Bran         | Balwner     |
+| 7          | NaN          | NaN         | Bryce        | Brice       |
+| 8          | NaN          | NaN         | Betty        | Btisan      |
