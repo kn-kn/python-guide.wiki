@@ -2,7 +2,7 @@
 
 **Table of Contents**
 
-**[Slicing Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#slicing-data)**
+**[Slicing Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/#slicing-data)**
 * [Selecting columns by label (column name)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-columns-by-label-column-name)
 * [Selecting columns by position](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-columns-by-position)
 * [Selecting a customized list of columns](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging/_edit#selecting-a-customized-list-of-columns)
