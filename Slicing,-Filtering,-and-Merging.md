@@ -24,9 +24,10 @@
 
 
 
+**Don't forget to import Pandas!**\
 `import pandas as pd`
 
-**The following table will be used for the majority of the examples below:**
+**The following tables will be used for the majority of the examples below:**
 
 `df.head(5)`
 
@@ -38,6 +39,24 @@
 | Albania              | ALB          | 12.877     | 57.2           | Upper middle income |
 | United Arab Emirates | ARE          | 11.044     | 88.0           | High income         |
 
+`df_a`
+
+| subject_id | first_name | last_name | 
+|------------|------------|-----------|
+| 1          | Alex       | Anderson  |
+| 2          | Amy        | Ackerman  |
+| 3          | Allen      | Ali       |
+| 4          | Alice      | Aoni      |
+
+`df_b`
+
+| subject_id | first_name | last_name |
+|------------|------------|-----------|
+| 4          | Billy      | Bonder    |
+| 5          | Brian      | Black     |
+| 6          | Bran       | Balwner   |
+| 7          | Bryce      | Brice     |
+| 8          | Betty      | Btisan    |
 
 
 ## Slicing Data
@@ -154,27 +173,6 @@ The loc indexer can be used to either
 
 
 ## Merging Dataframes (Dataframe concatenation and SQL joins)
-
-Here are example dataframes used for this section:
-
-`df_a`
-
-| subject_id | first_name | last_name | 
-|------------|------------|-----------|
-| 1          | Alex       | Anderson  |
-| 2          | Amy        | Ackerman  |
-| 3          | Allen      | Ali       |
-| 4          | Alice      | Aoni      |
-
-`df_b`
-
-| subject_id | first_name | last_name |
-|------------|------------|-----------|
-| 4          | Billy      | Bonder    |
-| 5          | Brian      | Black     |
-| 6          | Bran       | Balwner   |
-| 7          | Bryce      | Brice     |
-| 8          | Betty      | Btisan    |
 
 ### Dataframe concatenation
 
