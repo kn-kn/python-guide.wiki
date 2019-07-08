@@ -13,8 +13,7 @@ You can access the each of the sections by clicking one of the pages on the righ
 * Pivot Tables
 * Simple Loops
 * Connecting Google Sheets & Python
-* 
-* Data Lake: Importing and Exporting Data via Impala
+
 
 ### Additional Useful Resources
 
@@ -24,5 +23,3 @@ You can access the each of the sections by clicking one of the pages on the righ
 * [Practical Business Python](https://pbpython.com/) (great hands-on examples)
 * [Pandas Cheat Sheet](https://pandas.pydata.org/Pandas_Cheat_Sheet.pdf)
 * [Data School](https://www.dataschool.io/start/)
-
-
