@@ -6,9 +6,9 @@ You can access the each of the sections by clicking one of the pages on the righ
 
 ### Table of Contents
 
-* Importing & Importing CSV/Excel Files
-* Slicing, Filtering, and Merging Data
-* Data Cleaning
+* [Importing & Importing CSV/Excel Files](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data)
+* [Slicing, Filtering, and Merging Data](https://github.com/kn-kn/python-guide/wiki/Slicing,-Filtering,-and-Merging)
+* [Data Cleaning](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning)
 * Working with Dates
 * Pivot Tables
 * Simple Loops
