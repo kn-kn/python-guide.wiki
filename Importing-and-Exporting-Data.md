@@ -7,10 +7,10 @@
 * [Dates](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#dates)
 * [Selecting a specific Excel Sheet to Parse](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#selecting-a-specific-excel-sheet-to-parse)
 * [Skipping the First Row of Data](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#skipping-the-first-row-of-data)
-* [Create a DataFrame from your clipboard (right click + copy)](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data/_edit#create-a-dataframe-from-your-clipboard-right-click--copy)
+* [Create a DataFrame from your clipboard (right click + copy)](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#create-a-dataframe-from-your-clipboard-right-click--copy)
 
 **[Exporting Dataframes out of Python](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-dataframes-out-of-python)**
-* [Exporting Multiple Dataframes into a single Excel File](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data/#exporting-multiple-dataframes-into-a-single-excel-file)
+* [Exporting Multiple Dataframes into a single Excel File](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-multiple-dataframes-into-a-single-excel-file)
 
 
 ## Importing Excel and CSV files into Python
