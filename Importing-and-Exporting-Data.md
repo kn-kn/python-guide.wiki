@@ -1,7 +1,5 @@
 # Importing and Exporting Data
 
-**Table of Contents**
-
 **[Importing Excel and CSV files into Python](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#importing-excel-and-csv-files-into-python)**
 * [Specifying Additional Parameters when Importing](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#specifying-additional-parameters-when-importing)
 * [Dates](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#dates)
@@ -15,10 +13,8 @@
 
 ## Importing Excel and CSV files into Python
 
-[Documentation for pd.read_excel()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html)\
-[Documentation for pd.read_csv()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html)
-
-`import pandas as pd`
+[Documentation for `read_excel()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_excel.html)\
+[Documentation for `read_csv()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.read_csv.html)
 
 If your file is in the following folder path: `C:/Desktop/My_File.xlsx`
 
@@ -72,9 +68,9 @@ Copy the data from sources like Excel or Google Sheets onto your clipboard (righ
 
 ## Exporting Dataframes out of Python
 
-[Documentation for pd.DataFrame.to_excel()](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.to_excel.html)
+[Documentation for `to_excel()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.to_excel.html)
 
-1. To export a Dataframe, use `pd.ExcelWriter()` and specify the Excel file name you want to call your file. Place this function into a variable. Below, we used `writer` as the variable name.
+1. To export a Dataframe, use `ExcelWriter()` and specify the Excel file name you want to call your file. Place this function into a variable. Below, we used `writer` as the variable name.
 2. Use the `to_excel()` function with your variable in step 1) as one of the parameters. Optionally, you can specify the sheet name if you wish by adding the parameter `sheet_name`.
 3. OPTIONAL: If you do not want the index in your file, add the `index=False` parameter.
 4. Once you have completed all the additional parameters and settings, use `save()` to generate the file. The file will not save until you run this final `save()` command.
