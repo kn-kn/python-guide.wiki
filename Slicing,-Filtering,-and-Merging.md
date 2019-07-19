@@ -1,7 +1,5 @@
 # Slicing, Filtering and Merging Data
 
-**Table of Contents**
-
 **[Slicing Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#slicing-data)**
 * [Selecting columns by label (column name)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#selecting-columns-by-label-column-name)
 * [Selecting columns by position](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#selecting-columns-by-position)
@@ -21,11 +19,6 @@
 * [Dataframe Merging (SQL Joins)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#dataframe-merging-sql-joins)
 * [Merge with Inner Join](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#merge-with-inner-join)
 * [Merge with Right Join](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#merge-with-right-join)
-
-
-
-**Don't forget to import Pandas!**\
-`import pandas as pd`
 
 **The following tables will be used for the majority of the examples below:**
 
@@ -76,7 +69,7 @@
 | United Arab Emirates | 88.0           | High income         |
 
 #### Selecting columns by position
-* The iloc indexer for Pandas Dataframes is used for integer-location based indexing / selection by position.
+* The `iloc` indexer for Pandas Dataframes is used for integer-location based indexing / selection by position.
 
 `df.iloc[:, 2] # returns as a series`
 
@@ -101,7 +94,7 @@
 
 ### Slicing Rows
 
-The loc indexer can be used to either 
+The `loc` indexer can be used to either 
 * Select rows by label/index 
 * Select rows with a boolean / conditional lookup
 
@@ -207,11 +200,11 @@ The loc indexer can be used to either
 
 ### Dataframe Merging (SQL Joins)
 
-The Pandas `pd.merge()` function works very similar to SQL joins.\
-[Pandas.merge Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.merge.html)
+The Pandas `merge()` function works very similar to SQL joins.\
+[merge() Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.merge.html)
 
 The function takes the following parameters:
-`pd.merge(left_df, right_df, how='method', left_on='column_name', right_on='column_name')`
+`merge(left_df, right_df, how='method', left_on='column_name', right_on='column_name')`
 
 Where:
 
