@@ -1,25 +1,21 @@
-**Currently work in progress**
-
 # Data Cleaning
 
-**Table of Contents**
+**[Transforming Data Types](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#transforming-data-types)**
+* [Convert non-numeric to numeric (`to_numeric()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#convert-non-numeric-to-numeric)
+* [Convert anything to anything (`astype()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#convert-anything-to-anything)
 
-**Transforming Data Types**
-* Convert non-numeric to numeric - `to_numeric()`
-* Convert anything to anything - `astype()`
+**[Missing Data](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#missing-data)**
+* [Identifying Missing Data (`isnull()`, and `pd.read_csv` parameter `na_values`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#identifying-missing-data)
+* [Replace Missing Data with values (`fillna()`, `ffill` and `bfill`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#replacing-null--na-with-values)
+* [Removing Missing Data (`dropna()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#removing-missing-data-null--na)
 
-**Missing Data**
-* Identifying Missing Data (`isnull()`, and `pd.read_csv` parameter `na_values`)
-* Replace Missing Data with values (`fillna()`, `ffill` and `bfill`)
-* Removing Missing Data (`dropna()`)
+**[Deleting / Dropping (`drop()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#deleting--dropping-columns-and-rows)**
+* [Dropping columns (`del`, `drop()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dropping-columns)
+* [Dropping rows (`drop()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dropping-rows)
 
-**Deleting / Dropping (`drop()`)**
-* Dropping columns
-* Dropping rows
-
-**Column Manipulations**
-* Rename columns (`rename()`)
-* Dealing with the index (`reset_index()`)
+**[Column Manipulations](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#column-manipulations)**
+* [Rename columns (`rename()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#rename-columns)
+* [Dealing with the index (`reset_index()`)](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dealing-with-the-index)
 
 **Working with Strings and Regex**
 * Cleaning strings with str()
