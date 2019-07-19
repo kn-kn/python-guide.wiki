@@ -10,22 +10,30 @@
 
 **Missing Data**
 * Identifying Missing Data (`isnull()`, and `pd.read_csv` parameter `na_values`)
-* Replace NULL / NA with values (`fillna()`, `ffill` and `bfill`)
-* Removing Missing Data (NULL / NA)
+* Replace Missing Data with values (`fillna()`, `ffill` and `bfill`)
+* Removing Missing Data (`dropna()`)
 
-**Deleting / Dropping**
+**Deleting / Dropping (`drop()`)**
 * Dropping columns
 * Dropping rows
 
 **Column Manipulations**
-* Rename columns
-* Dealing with the index
+* Rename columns (`rename()`)
+* Dealing with the index (`reset_index()`)
 
 **Working with Strings and Regex**
 * Cleaning strings with str()
 * Regex
 
+Unless specified, the default DataFrame is the following:
 
+`df`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|--------------|--------------|------------|----------------|---------------------|
+| Aruba        | ABW          | 10.244     | 78.9           | High income         |
+| Afghanistan  | AFG          | 35.253     | 5.9            | Low income          |
+| Angola       | AGO          | 45.985     | 19.1           | Upper middle income |
 
 ## Transforming Data Types
 
@@ -48,7 +56,7 @@ To view the data types of all the columns in your dataframe, use .dtypes
 
 ### Convert non-numeric to numeric
 
-[.to_numeric() Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.to_numeric.html)
+[`to_numeric()` Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.to_numeric.html)
 
 You can safely convert non-numeric types (e.g. strings) to a suitable numeric type.
 
@@ -83,7 +91,7 @@ You can safely convert non-numeric types (e.g. strings) to a suitable numeric ty
 
 ### Convert Anything to Anything
 
-[astype() Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.astype.html)
+[`astype()` Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.astype.html)
 
 You can convert (almost) any type to (almost) any other type (even if it's not necessarily sensible to do so).
 
@@ -157,7 +165,141 @@ You can create a list of different values that can be intepreted as missing valu
 `df.fillna(method = 'ffill') - using forward fill`\
 `df.fillna(method = 'bfill') - using back fill`
 
-
+---
 
 ### Removing Missing Data (NULL / NA)
 
+**Drop rows that contains at least one missing data in any of its columns**
+
+`df = df.dropna()`
+
+**Drop rows if all cells in the row is missing data**
+
+`df = df.dropna(how='all')`
+
+**Drop a column if they only contain missing values**
+
+`df.dropna(axis=1, how='all')`
+
+## Deleting / Dropping Columns and Rows
+
+### Dropping columns
+
+**Use `del` to drop a single column**
+
+`del df['Country Code']`\
+`df`
+
+| Country Name | Birth rate | Internet users | Income Group        |
+|--------------|------------|----------------|---------------------|
+| Aruba        | 10.244     | 78.9           | High income         |
+| Afghanistan  | 35.253     | 5.9            | Low income          |
+| Angola       | 45.985     | 19.1           | Upper middle income |
+
+**Use `drop()` to drop one or more columns at once**
+
+`columns_list=['Birth rate', 'Internet users']`\
+`df.drop(columns=columns_list, inplace=True)`
+
+| Country Name | Country Code | Income Group        |
+|--------------|--------------|---------------------|
+| Aruba        | ABW          | High income         |
+| Afghanistan  | AFG          | Low income          |
+| Angola       | AGO          | Upper middle income |
+
+---
+
+### Dropping rows
+
+**Specify exact row numbers to drop**
+
+`df.drop([0, 2], inplace=True)`\
+`df`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group |
+|--------------|--------------|------------|----------------|--------------|
+| Afghanistan  | AFG          | 35.253     | 5.9            | Low income   |
+
+**Drop rows containing a specific value or specified condition**
+
+**1. Assigning the result to a variable**\
+`df = df.drop(df[df['Internet users'] > 50].index)`
+
+**2. Or dropping in place**\
+`df.drop(df[df['Internet users'] > 50].index, inplace=True)`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|--------------|--------------|------------|----------------|---------------------|
+| Afghanistan  | AFG          | 35.253     | 5.9            | Low income          |
+| Angola       | AGO          | 45.985     | 19.1           | Upper middle income |
+
+**Drop all rows that contain a certain strings**
+
+`country_list = ['Aruba', 'Afghanistan']`
+`df = df[~df['Country Name'].isin(country_list)]`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|--------------|--------------|------------|----------------|---------------------|
+| Angola       | AGO          | 45.985     | 19.1           | Upper middle income |
+
+
+## Column Manipulations
+
+### Rename columns
+
+Use dictionary key-value pairs to rename your columns. You can either add them to a dictionary or just specify them within `rename()`.
+
+Specify within `rename()`:\
+`df = df.rename(columns={'Country Name': 'ABCD', 'Country Code': '_~2~_', 'Birth rate': 'HELLO'})`
+
+OR
+
+Add to dictionary:\
+`new_names = {'Country Name': 'ABCD', 'Country Code': '+2~_', 'Birth rate': 'HELLO'}`\
+`df.rename(columns=new_names, inplace=True)`
+
+| ABCD        | +2~_ | HELLO  | Internet users | Income Group        |
+|-------------|-------|--------|----------------|---------------------|
+| Aruba       | ABW   | 10.244 | 78.9           | High income         |
+| Afghanistan | AFG   | 35.253 | 5.9            | Low income          |
+| Angola      | AGO   | 45.985 | 19.1           | Upper middle income |
+
+---
+
+### Dealing with the index
+
+**Rename values in the index**
+
+`df.rename(index={0: 'wow', 1:'omg', 2: 'unbelievable'}, inplace=True)`\
+`df`
+
+|              | Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|--------------|--------------|--------------|------------|----------------|---------------------|
+| wow          | Aruba        | ABW          | 10.244     | 78.9           | High income         |
+| omg          | Afghanistan  | AFG          | 35.253     | 5.9            | Low income          |
+| unbelievable | Angola       | AGO          | 45.985     | 19.1           | Upper middle income |
+
+**Reset the index to default**
+
+[`reset_index()` Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.reset_index.html)
+
+`df.reset_index(drop=True, inplace=True)`
+
+**Move the index into a column and rename it simultaneously**
+
+`df.reset_index().rename(columns={'index':'H3LLO_W0RLD!!'})`
+
+|   | H3LLO_W0RLD!! | Country Name | Country Code | Birth rate | Internet users | Income Group        |
+|---|---------------|--------------|--------------|------------|----------------|---------------------|
+| 0 | wow           | Aruba        | ABW          | 10.244     | 78.9           | High income         |
+| 1 | omg           | Afghanistan  | AFG          | 35.253     | 5.9            | Low income          |
+| 2 | unbelievable  | Angola       | AGO          | 45.985     | 19.1           | Upper middle income |
+
+By default, using `reset_index()` will reset the index and the old index will become a new column in your dataframe. If you do not want the old index as a column, then add the `drop=True` parameter to `reset_index()`.
+
+## Working with Strings and Regex
+
+TO BE COMPLETED 
+
+* Cleaning strings with str()
+* Regex
