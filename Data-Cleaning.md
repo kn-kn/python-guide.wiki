@@ -11,13 +11,13 @@
 
 **[Deleting / Dropping - `drop()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#deleting--dropping-columns-and-rows)**
 * [Dropping columns - `del`, `drop()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dropping-columns)
-* [Dropping rows - `drop())](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dropping-rows)
+* [Dropping rows - `drop()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dropping-rows)
 
 **[Column Manipulations](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#column-manipulations)**
 * [Rename columns - `rename()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#rename-columns)
 * [Dealing with the index - `reset_index()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dealing-with-the-index)
 
-**[Working with Strings](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#working-with-strings-and-regex)**
+**[Working with Strings](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#working-with-strings)**
 * [Remove trailing whitespace at the beginning, end, or both sides of your text - `lstrip()`, `rstrip()`, or `strip()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#remove-trailing-whitespace-at-the-beginning-end-or-both-sides-of-your-text-with-lstrip-rstrip-or-strip)
 * [Change all letters to lowercase, `lower()`, or uppercase, `upper()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#change-all-letters-to-lowercase-lower-or-uppercase-upper)
 * [Check whether elements contains a pattern using `contains()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#check-whether-elements-contains-a-pattern-using-contains)
