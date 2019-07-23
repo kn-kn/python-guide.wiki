@@ -18,10 +18,10 @@
 * [Dealing with the index - `reset_index()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dealing-with-the-index)
 
 **[Working with Strings](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#working-with-strings-and-regex)**
-* [Remove trailing whitespace at the beginning, end, or both sides of your text - `lstrip()`, `rstrip()`, or `strip()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#remove-trailing-whitespace-at-the-beginning-end-or-both-sides-of-your-text-with-lstrip-rstrip-or-strip)
-* [Change all letters to lowercase, `lower()`, or uppercase, `upper()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#change-all-letters-to-lowercase-lower-or-uppercase-upper)
-* [Check whether elements contains a pattern using `contains()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#check-whether-elements-contains-a-pattern-using-contains)
-* [Check whether elements matches a pattern exactly using `match()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#check-whether-elements-matches-a-pattern-exactly-using-match)
+* [Remove trailing whitespace at the beginning, end, or both sides of your text - `lstrip()`, `rstrip()`, or `strip()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#remove-trailing-whitespace-at-the-beginning-end-or-both-sides-of-your-text-with-lstrip-rstrip-or-strip)
+* [Change all letters to lowercase, `lower()`, or uppercase, `upper()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#change-all-letters-to-lowercase-lower-or-uppercase-upper)
+* [Check whether elements contains a pattern using `contains()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#check-whether-elements-contains-a-pattern-using-contains)
+* [Check whether elements matches a pattern exactly using `match()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#check-whether-elements-matches-a-pattern-exactly-using-match)
 
 
 Unless specified, the default DataFrame is the following:
