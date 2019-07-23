@@ -17,9 +17,12 @@
 * [Rename columns - `rename()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#rename-columns)
 * [Dealing with the index - `reset_index()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#dealing-with-the-index)
 
-**Working with Strings and Regex**
-* Cleaning strings with str()
-* Regex
+**[Working with Strings](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#working-with-strings-and-regex)**
+* [Remove trailing whitespace at the beginning, end, or both sides of your text - `lstrip()`, `rstrip()`, or `strip()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#remove-trailing-whitespace-at-the-beginning-end-or-both-sides-of-your-text-with-lstrip-rstrip-or-strip)
+* [Change all letters to lowercase, `lower()`, or uppercase, `upper()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#change-all-letters-to-lowercase-lower-or-uppercase-upper)
+* [Check whether elements contains a pattern using `contains()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#check-whether-elements-contains-a-pattern-using-contains)
+* [Check whether elements matches a pattern exactly using `match()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning/#check-whether-elements-matches-a-pattern-exactly-using-match)
+
 
 Unless specified, the default DataFrame is the following:
 
@@ -153,8 +156,8 @@ You can create a list of different values that can be intepreted as missing valu
 
 **Replace missing values of a specific column with the average of the same column**
 
-`median = df['Revenue'].median()`\
-`df['Revenue'].fillna(median, inplace=True)`
+`mean = df['Revenue'].mean()`\
+`df['Revenue'].fillna(mean, inplace=True)`
 
 **Replace missing values with the next or previous value in the dataframe (usually the row above or below).**
 
@@ -231,7 +234,7 @@ You can create a list of different values that can be intepreted as missing valu
 
 **Drop all rows that contain a certain strings**
 
-`country_list = ['Aruba', 'Afghanistan']`
+`country_list = ['Aruba', 'Afghanistan']`\
 `df = df[~df['Country Name'].isin(country_list)]`
 
 | Country Name | Country Code | Birth rate | Internet users | Income Group        |
@@ -293,9 +296,43 @@ Add to dictionary:\
 
 By default, using `reset_index()` will reset the index and the old index will become a new column in your dataframe. If you do not want the old index as a column, then add the `drop=True` parameter to `reset_index()`.
 
-## Working with Strings and Regex
+## Working with Strings
 
-TO BE COMPLETED 
+[Documentation on working with text data](https://pandas.pydata.org/pandas-docs/stable/user_guide/text.html)
 
-* Cleaning strings with str()
-* Regex
+These are just a few of the many ways to work with strings. A quick Google search can aid you in you in your specific situation.
+
+#### Remove trailing whitespace at the beginning, end, or both sides of your text with `lstrip()`, `rstrip()`, or `strip()`
+
+`df['Your_columns'].str.strip()`\
+`df['Your_columns'].str.lstrip()`\
+`df['Your_columns'].str.rstrip()`
+
+#### Change all letters to lowercase, `lower()`, or uppercase, `upper()`
+
+`df['Your_columns'].str.lower()`\
+`df['Your_columns'].str.upper()`
+
+#### Check whether elements contains a pattern using `contains()`
+
+This checks whether the Country Name has a word starts with a "C" in its text:\
+`pattern = r'[C][a-z]'`\
+`df[df['Country Name'].str.contains(pattern)]`
+
+| Country Name         | Country Code | Birth rate | Internet users | Income Group |
+|----------------------|--------------|------------|----------------|--------------|
+| Hong Kong SAR, China | HKG          | 7.900      | 74.2000        | High income  |
+| Croatia              | HRV          | 9.400      | 66.7476        | High income  |
+| Cambodia             | KHM          | 24.462     | 6.8000         | Low income   |
+| Macao SAR, China     | MAC          | 11.256     | 65.8000        | High income  |
+
+#### Check whether elements matches a pattern exactly using `match()`
+
+Unlike above, this checks whether the Country Name matches the exact pattern; the beginning of the Country Name **must** start with "C" in its text:\
+`pattern = r'[C][a-z]'`\
+`df[df['Country Name'].str.match(pattern)]`
+
+| Country Name | Country Code | Birth rate | Internet users | Income Group |
+|--------------|--------------|------------|----------------|--------------|
+| Croatia      | HRV          | 9.400      | 66.7476        | High income  |
+| Cambodia     | KHM          | 24.462     | 6.8000         | Low income   |
