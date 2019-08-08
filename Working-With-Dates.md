@@ -8,7 +8,7 @@
 
 **[Slicing/Filtering Data by Dates](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#slicingfiltering-data-by-dates)**
 * [By Boolean Slicing](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#by-boolean-slicing)
-* [Creating a new column based on dates - `np.where()`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#by-boolean-slicing)
+* [Creating a new column based on dates - `np.where()`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#creating-a-new-column-based-on-dates)
 
 
 ## Importing Excel and CSV files with Dates
