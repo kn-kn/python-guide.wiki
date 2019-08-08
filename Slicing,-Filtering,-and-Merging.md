@@ -1,5 +1,7 @@
 # Slicing, Filtering and Merging Data
 
+[**See Jupyter Notebook for this section**](https://github.com/kn-kn/python-guide/blob/master/Python%20Guide%20-%20Slicing%2C%20Filtering%2C%20and%20Merging%20Data.ipynb)
+
 **[Slicing Data](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#slicing-data)**
 * [Selecting columns by label (column name)](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#selecting-columns-by-label-column-name)
 * [Selecting columns by position](https://github.com/kn-kn/python-guide/wiki/Slicing%2C-Filtering%2C-and-Merging#selecting-columns-by-position)
