@@ -171,7 +171,7 @@ The `loc` indexer can be used to either
 
 #### Join two dataframes along rows
 
-`pd.concate([df_a, df_b])`
+`pd.concat([df_a, df_b])`
 
 | subject_id | first_name | last_name |
 |------------|------------|-----------|
@@ -200,8 +200,9 @@ The `loc` indexer can be used to either
 
 ### Dataframe Merging (SQL Joins)
 
-The Pandas `merge()` function works very similar to SQL joins.\
-[merge() Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.merge.html)
+The Pandas `merge()` function works very similar to SQL joins.
+
+[`merge()` Documentation](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.merge.html)
 
 The function takes the following parameters:
 `merge(left_df, right_df, how='method', left_on='column_name', right_on='column_name')`
@@ -224,7 +225,7 @@ Where:
 | 4          | Alice        | Aoni        | Billy        | Bonder      |
 | 5          | Ayoung       | Atiches     | Brian        | Black       |
 
-##### Merge with Right Join
+#### Merge with Right Join
 
 `pd.merge(df_a, df_b, on='subject_id', how='right')`
 
