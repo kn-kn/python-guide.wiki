@@ -2,7 +2,7 @@
 
 **[Importing Excel and CSV files with Dates](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#importing-excel-and-csv-files-with-dates)**
 
-**[Changing Date formats From One to Another](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#importing-excel-and-csv-files-with-dates)**
+**[Changing Date formats From One to Another](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#changing-dates-formats-from-one-to-another)**
 * [Changing a date that is an object/string to date - `to_datetime()`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#changing-a-date-that-is-an-object-or-string-to-date)
 * [Changing Datetime to Date - `dt.date`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#changing-datetime-to-date)
 
