@@ -1,5 +1,7 @@
 # Data Cleaning
 
+**[See Jupyter Notebook for this section](https://github.com/kn-kn/python-guide/blob/master/Jupyter%20Notebooks/Data%20Cleaning.ipynb)**
+
 **[Transforming Data Types](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#transforming-data-types)**
 * [Convert non-numeric to numeric - `to_numeric()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#convert-non-numeric-to-numeric)
 * [Convert anything to anything - `astype()`](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning#convert-anything-to-anything)
