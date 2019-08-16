@@ -1,40 +1,41 @@
-# Summarizing Data
+# Summarizing Data & Chaining Commands
 
-**Jupyter Notebook Link**
+[**Jupyter Notebook Link**](https://github.com/kn-kn/python-guide/blob/master/Jupyter%20Notebooks/Summarizing%20Data.ipynb)
 
-[**Basic Summary Commands**](https://github.com/kn-kn/python-guide/wiki/#basic-summary-commands)
-* [Count rows, count non-NA values - `len()` and `count()`](https://github.com/kn-kn/python-guide/wiki/#count-rows-count-non-na-values)
-* [Maximum, mean, median, and sum of a column - `max()`, `mean()`, `median()`, and `sum()`](https://github.com/kn-kn/python-guide/wiki/#maximum-mean-median-and-sum-of-a-column)
-* [Summary Statistics - `describe()`](https://github.com/kn-kn/python-guide/wiki/#summary-statistics)
+[**Basic Summary Commands**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#basic-summary-commands)
+* [Count rows, count non-NA values - `len()` and `count()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#count-rows-count-non-na-values)
+* [Maximum, mean, median, and sum of a column - `max()`, `mean()`, `median()`, and `sum()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#maximum-mean-median-and-sum-of-a-column)
+* [Summary Statistics - `describe()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#summary-statistics)
 
 
-[**Grouping Columns - `groupby()`**](https://github.com/kn-kn/python-guide/wiki/#grouping-columns---groupby)
-* [Count number of occurrences of each item in a column - `value_counts()`](https://github.com/kn-kn/python-guide/wiki/#count-number-of-occurrences-of-each-item-in-a-column---value_counts)
-* [Grouping 2 columns and count number of occurrences of each group](https://github.com/kn-kn/python-guide/wiki/#grouping-2-columns-and-count-number-of-occurrences-of-each-group)
-* [Grouping 2 columns and finding the mean of another column](https://github.com/kn-kn/python-guide/wiki/#grouping-2-columns-and-finding-the-mean-of-another-column)
-* [Returning results as a dataframe rather than a series](https://github.com/kn-kn/python-guide/wiki/#returning-results-as-a-dataframe-rather-than-a-series)
-* [Returning the index as columns instead of an index](https://github.com/kn-kn/python-guide/wiki/#returning-the-index-as-columns-instead-of-an-index)
+[**Grouping Columns - `groupby()`**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-columns---groupby)
+* [Count number of occurrences of each item in a column - `value_counts()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#count-number-of-occurrences-of-each-item-in-a-column---value_counts)
+* [Grouping 2 columns and count number of occurrences of each group](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-2-columns-and-count-number-of-occurrences-of-each-group)
+* [Grouping 2 columns and finding the mean of another column](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-2-columns-and-finding-the-mean-of-another-column)
+* [Returning results as a dataframe rather than a series](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#returning-results-as-a-dataframe-rather-than-a-series)
+* [Returning the index as columns instead of an index](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#returning-the-index-as-columns-instead-of-an-index)
 
-[**Aggregating Columns - `agg()`**](https://github.com/kn-kn/python-guide/wiki/#aggregating-columns---agg)
-* [Grouping 2 columns and using `agg` to count number of occurrences of each group](https://github.com/kn-kn/python-guide/wiki/#grouping-2-columns-and-using-agg-to-count-number-of-occurrences-of-each-group)
-* [Grouping 2 columns and counting the number of **distinct** occurrences in each group](https://github.com/kn-kn/python-guide/wiki/#grouping-2-columns-and-counting-the-number-of-distinct-occurrences-in-each-group)
-*[ Group 2 columns, count distinct number of items, and rename a column](https://github.com/kn-kn/python-guide/wiki/#group-2-columns-count-distinct-number-of-items-and-rename-a-column)
-* [Group 2 columns, calculate mean of another based on a single distinct customer](https://github.com/kn-kn/python-guide/wiki/#group-2-columns-calculate-mean-of-another-based-on-a-single-distinct-customer)
+[**Aggregating Columns - `agg()`**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#aggregating-columns---agg)
+* [Grouping 2 columns and using `agg` to count number of occurrences of each group](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-2-columns-and-using-agg-to-count-number-of-occurrences-of-each-group)
+* [Grouping 2 columns and counting the number of **distinct** occurrences in each group](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-2-columns-and-counting-the-number-of-distinct-occurrences-in-each-group)
+* [Group 2 columns, count distinct number of items, and rename a column](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#group-2-columns-count-distinct-number-of-items-and-rename-a-column)
+* [Group 2 columns, calculate mean of another based on a single distinct customer](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#group-2-columns-calculate-mean-of-another-based-on-a-single-distinct-customer)
 
-**Using Multiple `agg()` Variables**
-* Group 2 columns, then count distinct and calculate mean of different columns
-* Calculate multiple aggregations on a single column
+[**Using Multiple `agg()` Variables**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#using-multiple-agg-variables)
+* [Group 2 columns, then count distinct and calculate mean of different columns](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#group-2-columns-then-count-distinct-and-calculate-mean-of-different-columns)
+* [Calculate multiple aggregations on a single column](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#calculate-multiple-aggregations-on-a-single-column)
 
-**Chaining Commands - Putting it All Together**
-* Preface
-* All-in-One: Group 2 columns, index as a column, calculate mean, rename a column for a single distinct user
-* All-in-One: Slicing for a group of specific users
+[**Chaining Commands - Putting it All Together**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#method-chaining---putting-it-all-together)
+* [Preface](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#preface)
+* [All-in-One: Group 2 columns, index as a column, calculate mean, rename a column for a single distinct user](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#all-in-one-group-2-columns-index-as-a-column-calculate-mean-rename-a-column-for-a-single-distinct-user)
+* [All-in-One: Slicing for a group of specific users](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#all-in-one-slicing-for-a-group-of-specific-users)
 
-**Swapping Columns and Rows**
-* Turning columns names into index names - `stack()`
-* Turning index values into column names - `unstack()`
+[**Swapping Columns and Rows**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#swapping-columns-and-rows)
+* [Turning index values into column names - `unstack()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#turning-index-values-into-column-names---unstack)
+* [Turning columns names into index names - `stack()`](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#turning-columns-names-into-index-names---stack)
+* [Transpose](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#transpose)
 
-**Grouping by Time - `resample()`**
+[**Grouping by Time - `resample()`**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-by-time---resample)
 
 This section uses the [Phone Data File](https://github.com/kn-kn/python-guide/blob/master/phone_data.csv).
 
@@ -79,7 +80,7 @@ The columns are as described:
 
 `df['your_column'].median()`
 
-`df['your_column'].sum()
+`df['your_column'].sum()`
 
 ## Summary Statistics
 
@@ -165,8 +166,8 @@ We can calculate multiple different aggregations on a single column; you simply 
 ## Preface
 Lets say you were tasked to do the following:
 
-**For customer with an ID of 15, find the following:**
-1) For each item, network pair, find the mean time of their communication
+**For customer ID 15, find the following:**
+1) Find the mean time communication for each item, network pair
 2) Rename the duration column to "time_in_seconds"
 3) Ensure your results are in a Dataframe
 
