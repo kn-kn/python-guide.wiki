@@ -10,7 +10,7 @@ You can access the each of the sections by clicking one of the pages on the righ
 * [Slicing, Filtering, and Merging Data](https://github.com/kn-kn/python-guide/wiki/Slicing,-Filtering,-and-Merging)
 * [Data Cleaning](https://github.com/kn-kn/python-guide/wiki/Data-Cleaning)
 * [Working with Dates](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates)
-* Pivot Tables (to be completed)
+* [Pivot Tables](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables)
 * [Summarizing Data & Chaining Commands](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands)
 * [Connecting Google Sheets & Python (pygsheets)](https://github.com/kn-kn/python-guide/wiki/Connecting-Google-Sheets-using-Python-(pygsheets))
 
