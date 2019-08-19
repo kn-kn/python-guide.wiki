@@ -27,7 +27,7 @@ This page loosely follows this [guide](https://pbpython.com/pandas-pivot-table-e
 
 [Documentation for `Pivot_Table()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.pivot_table.html)
 
-`pivot_table()` has a lot of optional parameters that can be added but we will be focusing only on a few.
+`pivot_table()` has a lot of optional parameters that can be added but we will be focusing only on a few. The list of parameters are the more common ones you'll most likely use.
 
 `pd.pivot_table(data, index=[], columns=[], values=[], aggfunc={}, fill_values=0, margins=False, margins_name=False, dropna=False)`
 
