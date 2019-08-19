@@ -1,28 +1,29 @@
-**Current work in progress!**
-
 # Pivot Tables
 
-**Preface**
-* Anatomy of the `pivot_table()` command
+[Link to Jupyter Notebook for this section](https://github.com/kn-kn/python-guide/blob/master/Jupyter%20Notebooks/Pivot%20Tables.ipynb)
 
-**Calculating count, distinct count, sum, and mean with `aggfunc`**
-* Single Aggregation
-* Multiple Aggregations
-* Adding multiple indices, columns, and values
-* Using `fill_value` to replace `NaN`
-* Adding totals to your table using `margins`
-* Multiple `aggfunc` variables
 
-**Chaining Commands**
-* Changing the index into columns - `reset_index()`
-* Renaming column names - `rename()`
+[**Preface**](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#preface)
+* [Anatomy of the `pivot_table()` command](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#anatomy-of-the-pivot_table-command)
+
+[**Calculating count, distinct count, sum, and mean with `aggfunc`**](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#calculating-count-distinct-count-sum-and-mean-with-aggfunc)
+* [Single Aggregation]( https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#single-aggregation)
+* [Multiple Aggregations]( https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#multiple-aggregations)
+* [Adding multiple indices, columns, and values](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#adding-multiple-indices-columns-and-values)
+* [Using `fill_value` to replace `NaN`](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#using-fill_value-to-replace-nan)
+* [Adding totals to your table using `margins`](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#adding-totals-to-your-table-using-margins)
+* [Multiple `aggfunc` variables](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#multiple-aggfunc-variables)
+
+[**Chaining Commands**](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#chaining-commands)
+* [Changing the index into columns - `reset_index()`](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#changing-the-index-into-columns---reset_index)
+* [Renaming column names - `rename()`](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables#renaming-column-names---rename)
 
 
 ## Preface
 
 The `pivot_table()` function on Pandas is very similar to other pivot tables found on other software like Microsoft Excel. [Practical Business Python](https://pbpython.com) provides a very simple guide to using the command. This section is inspired from their site, so credits to them!
 
-This section uses [this file](https://pbpython.com/extras/sales-funnel.xlsx) found on the Practical Business Python site. A preview is shown below.
+This page uses [this file](https://pbpython.com/extras/sales-funnel.xlsx) found on the Practical Business Python site. A preview is shown below.
 
 `df.head(5)`
 
@@ -42,7 +43,7 @@ This page loosely follows this [guide](https://pbpython.com/pandas-pivot-table-e
 
 [Documentation for `Pivot_Table()`](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.pivot_table.html)
 
-`pivot_table()` has a lot of optional parameters that can be added but we will be focusing only on a few. The list of parameters are the more common ones you'll most likely use.
+`pivot_table()` has a lot of optional parameters that can be added but we will be focusing only on a few. The list of parameters below are the more common ones you'll most likely use.
 
 `pd.pivot_table(data, index=[], columns=[], values=[], aggfunc={}, fill_values=0, margins=False, margins_name=False, dropna=False)`
 
@@ -53,7 +54,7 @@ This page loosely follows this [guide](https://pbpython.com/pandas-pivot-table-e
 * **aggfunc**: where you specify your aggregate commands
 * **fill_values**: what to fill missing values with
 * **margins**: if you want totals
-* **margins_name**: the name of your totals row, if it exists
+* **margins_name**: the name of your totals row/column, if it exists
 * **dropna**: ignore columns that are completely NaN
 
 ![Anatomy of Pivot Table](https://pbpython.com/images/pivot-table-datasheet.png)
@@ -79,13 +80,13 @@ Here is an example of using `lambda x: len(x.unique())` to find the number of un
 
 ### Multiple Aggregations
 
-You can add multiple aggregations to calculate more than one metric at a time. Here we add mean and count:
+You can add multiple aggregations to calculate more than one metric at a time. Below we have sum, mean, and count:
 
 ![Multiple Aggregations](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Multiple%20Aggregations.PNG)
 
 ### Adding multiple indices, columns, and values
 
-Lets add a column to specify further:
+You can add columns using the parameter `columns=` to further split your data:
 
 ![Add Column](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Adding%20column.PNG)
 
@@ -97,7 +98,7 @@ The NaN makes it very hard to read. We can add the `fill_value` parameter to spe
 
 ![Fill Value](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Fill%20Value.PNG)
 
-Sometimes you have to move your columns and indices around in order for your table to make sense. If we move our column into the index, it improve considerably improves comprehensibility:
+Sometimes you have to move your columns and indices around in order for your table to make sense. If we move our column into the index, it considerably improves comprehensibility of our table:
 
 ![Move to Index](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Move%20to%20Index.PNG)
 
