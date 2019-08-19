@@ -11,8 +11,8 @@
 
 **[Exporting Dataframes out of Python - `to_excel()`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-dataframes-out-of-python)**
 * [Exporting Multiple Dataframes into a single Excel File](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-multiple-dataframes-into-a-single-excel-file)
-* Exporting Into a Single Sheet
-* Exporting Into Multiple Sheets
+* [Exporting Into a Single Sheet](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#export-into-a-single-sheet)
+* [Exporting Into Multiple Sheets](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-into-multiple-sheets)
 
 
 
