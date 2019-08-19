@@ -2,15 +2,18 @@
 
 **[See Jupyter Notebook for this section](https://github.com/kn-kn/python-guide/blob/master/Jupyter%20Notebooks/Importing%20and%20Exporting%20Data.ipynb)**
 
-**[Importing Excel and CSV files into Python](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#importing-excel-and-csv-files-into-python)**
+**[Importing Excel and CSV files into Python - `read_csv()` and `read_excel()`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#importing-excel-and-csv-files-into-python)**
 * [Specifying Additional Parameters when Importing](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#specifying-additional-parameters-when-importing)
-* [Dates](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#dates)
-* [Selecting a specific Excel Sheet to Parse](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#selecting-a-specific-excel-sheet-to-parse)
-* [Skipping the First Row of Data](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#skipping-the-first-row-of-data)
-* [Create a DataFrame from your clipboard (right click + copy)](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#create-a-dataframe-from-your-clipboard-right-click--copy)
+* [Dates - `parse_dates`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#dates)
+* [Selecting a specific Excel Sheet to Parse - `sheet_name`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#selecting-a-specific-excel-sheet-to-parse)
+* [Skipping the First Row of Data - `skiprows`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#skipping-the-first-row-of-data)
+* [Create a DataFrame from your clipboard (right click + copy) - `read_clipboard()`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#create-a-dataframe-from-your-clipboard-right-click--copy)
 
-**[Exporting Dataframes out of Python](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-dataframes-out-of-python)**
+**[Exporting Dataframes out of Python - `to_excel()`](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-dataframes-out-of-python)**
 * [Exporting Multiple Dataframes into a single Excel File](https://github.com/kn-kn/python-guide/wiki/Importing-and-Exporting-Data#exporting-multiple-dataframes-into-a-single-excel-file)
+* Exporting Into a Single Sheet
+* Exporting Into Multiple Sheets
+
 
 
 ## Importing Excel and CSV files into Python
@@ -113,7 +116,9 @@ If you want to export multiple dataframes into a single Excel file, you can eith
 | 0.086147 | 0.358781 | 0.575719 |
 
 ---
-**Export into a single sheet:**
+
+#### Export into a single sheet
+
 * By default, pandas will place your dataframe into cell A1. You can specify the exact position to place your dataframe by using the parameters `startrow=` and `startcol=`.
 
 `writer = pd.ExcelWriter("My_Excel_File.xlsx")`\
@@ -125,7 +130,9 @@ If you want to export multiple dataframes into a single Excel file, you can eith
 ![Exporting into a Single Sheet](https://github.com/kn-kn/python-guide/blob/master/Writing%20to%20a%20single%20sheet.PNG?raw=true)
 
 ---
-**Export into multiple sheets:**
+
+#### Exporting into multiple sheets
+
 * By default, pandas will place your dataframes into Sheet1. You can specify different sheet names to place your dataframe by using the parameter `sheet_name=`.
 
 `writer = pd.ExcelWriter("My_Excel_File2.xlsx")`\
