@@ -4,8 +4,13 @@
 
 **Preface**
 * Anatomy of the `pivot_table()` command
-* Calculating count, distinct count, sum, and mean with `aggfunc`
-* Adding multiple indices and values
+
+**Calculating count, distinct count, sum, and mean with `aggfunc`**
+* Single Aggregation
+* Multiple Aggregations
+* Adding multiple indices, columns, and values
+* Using `fill_value` to replace `NaN`
+* Adding totals to your table using `margins`
 * Multiple `aggfunc` variables
 
 **Chaining Commands**
@@ -17,7 +22,17 @@
 
 The `pivot_table()` function on Pandas is very similar to other pivot tables found on other software like Microsoft Excel. [Practical Business Python](https://pbpython.com) provides a very simple guide to using the command. This section is inspired from their site, so credits to them!
 
-This section uses [this file](https://pbpython.com/extras/sales-funnel.xlsx) found on the Practical Business Python site.
+This section uses [this file](https://pbpython.com/extras/sales-funnel.xlsx) found on the Practical Business Python site. A preview is shown below.
+
+`df.head(5)`
+
+| Account | Name                         | Rep           | Manager      | Product     | Quantity | Price | Status    |
+|---------|------------------------------|---------------|--------------|-------------|----------|-------|-----------|
+| 714466  | Trantow-Barrows              | Craig Booker  | Debra Henley | CPU         | 1        | 30000 | presented |
+| 714466  | Trantow-Barrows              | Craig Booker  | Debra Henley | Software    | 1        | 10000 | presented |
+| 714466  | Trantow-Barrows              | Craig Booker  | Debra Henley | Maintenance | 2        | 5000  | pending   |
+| 737550  | Fritsch, Russel and Anderson | Craig Booker  | Debra Henley | CPU         | 1        | 35000 | declined  |
+| 146832  | Kiehn-Spinka                 | Daniel Hilton | Debra Henley | CPU         | 2        | 65000 | won       |
 
 This page loosely follows this [guide](https://pbpython.com/pandas-pivot-table-explained.html).
 
@@ -43,6 +58,81 @@ This page loosely follows this [guide](https://pbpython.com/pandas-pivot-table-e
 
 ![Anatomy of Pivot Table](https://pbpython.com/images/pivot-table-datasheet.png)
 
+## Calculating count, distinct count, sum, and mean with `aggfunc`
+
+The following are the `aggfunc` commands for each aggregation:
+
+* **Count**: `len`
+* **Distinct Count**: `lambda x: len(x.unique())`
+* **Sum**: `np.sum`
+* **Mean**: `np.mean`
+
+### Single Aggregation
+
+Here is an example of using `np.sum` to find the total price for each firm:
+
+![Sum](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Sum.PNG)
+
+Here is an example of using `lambda x: len(x.unique())` to find the number of unique firms who bought each product:
+
+![Distinct Count](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Distinct%20Count.PNG)
+
+### Multiple Aggregations
+
+You can add multiple aggregations to calculate more than one metric at a time. Here we add mean and count:
+
+![Multiple Aggregations](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Multiple%20Aggregations.PNG)
+
+### Adding multiple indices, columns, and values
+
+Lets add a column to specify further:
+
+![Add Column](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Adding%20column.PNG)
+
 ---
 
-### Calculating count, distinct count, sum, and mean with `aggfunc`
+### Using `fill_value` to replace `NaN`
+
+The NaN makes it very hard to read. We can add the `fill_value` parameter to specify what NaN should be replaced with. Lets replace them with blanks:
+
+![Fill Value](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Fill%20Value.PNG)
+
+Sometimes you have to move your columns and indices around in order for your table to make sense. If we move our column into the index, it improve considerably improves comprehensibility:
+
+![Move to Index](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Move%20to%20Index.PNG)
+
+---
+
+### Adding totals to your table using `margins`
+
+You can easily sum up the rows or columns of your pivot table by adding the parameter `margins=True`:
+
+![Margins](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Margins.PNG)
+
+### Multiple `aggfunc` variables
+
+If you leave `aggfunc` as a list, it'll apply every single aggregation to all your values. If you want to specific which aggregation belongs to which value, use a dictionary {} instead.
+
+Below, we specify to calculate the mean only on price and sum only on quantity.
+
+![Multi Aggfunc](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Multiple%20aggfunc.PNG)
+
+## Chaining Commands
+
+You can also chain other panda commands onto your pivot table. This can easily allow you to customize your pivot table all in a single statement.
+
+---
+
+### Changing the index into columns - `reset_index()`
+
+By default, index values remain in the index. You can call `reset_index()` to set them as columns instead. This may result in more legibility depending on your situation.
+
+![Reset Index](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Reset%20Index.PNG)
+
+---
+
+### Renaming column names - `rename()`
+
+Rename columns by adding `rename()` to your statement.
+
+![Rename](https://raw.githubusercontent.com/kn-kn/python-guide/master/Pivot%20Tables%20Guide/Rename.PNG)
