@@ -1,8 +1,10 @@
-# Welcome to the Wiki page of the Python Reference Manual!
+# Welcome to the Python Reference Manual!
 
 This manual is intended to provide quick information on very common Python commands you may run into - particularly when working with Pandas.
 
-You can access the each of the sections by clicking one of the pages on the right, or in the table of contents below.
+This is not meant to be an exhaustive guide as every persons needs are different. There may be more efficient ways for you to complete your task than the ones shown here.
+
+You can access the each of the sections by clicking one of the pages on the right, or in the table of contents below. At the top of each section, a link to the accompanying Jupyter Notebook is provided.
 
 ## Table of Contents
 
