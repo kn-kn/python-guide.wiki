@@ -40,7 +40,7 @@ Massive Open Online Courses (MOOC) are great ways to start learning. Popular web
 
 Kaggle is a data science competition-focused website that has many large corporations around the world awarding prizes if users can solve their data problems.
 
-In addition, it has great hands-on examples that you can learn from. In addition, it houses a lot of datasets for you to tinker with.
+In addition, it has great hands-on examples that you can learn from as well as datasets for you to test on.
 * [Homepage](https://www.kaggle.com/)
 * [Famous Titanic Data Set](https://www.kaggle.com/c/titanic/overview/tutorials)
 * [Pandas Tutorial for Beginners](https://www.kaggle.com/abdullahsahin/step-by-step-pandas-tutorial-for-beginner)
