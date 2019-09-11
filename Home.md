@@ -15,6 +15,7 @@ You can access the each of the sections by clicking one of the pages on the righ
 * [Pivot Tables](https://github.com/kn-kn/python-guide/wiki/Pivot-Tables)
 * [Summarizing Data & Chaining Commands](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands)
 * [Connecting Google Sheets & Python (pygsheets)](https://github.com/kn-kn/python-guide/wiki/Connecting-Google-Sheets-using-Python-(pygsheets))
+* [Google Analytics API & Python](https://github.com/kn-kn/python-guide/blob/master/Jupyter%20Notebooks/Google%20Analytics%20API%20Guide.ipynb)
 
 ## Additional Useful Resources
 
