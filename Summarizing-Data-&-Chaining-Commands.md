@@ -37,6 +37,8 @@
 
 [**Grouping by Time - `resample()`**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-&-Chaining-Commands#grouping-by-time---resample)
 
+[**Create Groups using `pd.cut()`**](https://github.com/kn-kn/python-guide/wiki/Summarizing-Data-%26-Chaining-Commands/#create-groups-using-pdcut)
+
 This section uses the [Phone Data File](https://github.com/kn-kn/python-guide/blob/master/phone_data.csv).
 
 `df.head(5)`
@@ -221,3 +223,14 @@ You can easily transpose a Dataframe by adding `.T` to the end of your statement
 `resample()` groups dates in the index. In the example below, we'll set the date as the index and find the mean of all numerical columns. The parameter you add to `resample()` is how you wish to group the dates. `W` is for week and `M` is for month.
 
 ![Resample](https://raw.githubusercontent.com/kn-kn/python-guide/master/Summarizing%20Data%20Guide/Resample.PNG)
+
+## Create Groups Using `pd.cut()`
+
+If you want to create a column that categorizes your rows into groups, rather than using `np.where()`, you can utilize `pd.cut()`.
+
+Heres an example if you have a column that has ages and you want to group them into Age buckets:
+
+`bins = [0, 18, 26, 34, 42, 50, 58, 66, 74, 500]`\
+`labels = ['18 or under', '19-26', '27-34', '35-42', '43-50', '51-58', '59-66', '67-74', '75+']`\
+`df['Age_Group'] = pd.cut(df['Age'], bins=bins, labels=labels)`
+        
