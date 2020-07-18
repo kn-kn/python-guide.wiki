@@ -12,6 +12,9 @@
 * [By Boolean Slicing](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#by-boolean-slicing)
 * [Creating a new column based on dates - `np.where()`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#creating-a-new-column-based-on-dates)
 
+**[Generating First/Last days of a month - `MonthBegin` and `MonthEnd`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generating-firstlast-days-of-a-month)**
+* [Generate final day of a month](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generate-final-day-of-a-month)
+* [Generate last day of a month](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generate-last-day-of-a-month)
 
 ## Importing Excel and CSV files with Dates
 
@@ -154,3 +157,32 @@ Create a new column based on the dates of another using `np.where()`
 | 2013-04-04 | Relatively New |
 | 2014-05-05 | Relatively New |
 | 2015-06-06 | Relatively New |
+
+## Generating First/Last days of a month
+
+### Generate final day of a month
+
+Lets generate todays' date:
+
+`today = datetime.date.today()`\
+`today`
+
+Output: 2020-07-18
+
+Now to get the first day of a certain date:
+
+`first = today.replace(day=1)`\
+`first`
+
+Output: 2020-07-01
+
+### Generate last day of a month
+
+`from pandas.tseries.offsets import MonthEnd, MonthBegin`
+
+Utilize `MonthEnd` and `MonthBegin` to get the first or last day of months that are further than a month away.
+
+`end = today - MonthEnd(0)`\
+`end`
+
+Output: 2020-07-31
