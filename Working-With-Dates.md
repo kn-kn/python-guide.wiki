@@ -13,7 +13,7 @@
 * [Creating a new column based on dates - `np.where()`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#creating-a-new-column-based-on-dates)
 
 **[Generating First/Last days of a month - `MonthBegin` and `MonthEnd`](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generating-firstlast-days-of-a-month)**
-* [Generate final day of a month](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generate-final-day-of-a-month)
+* [Generate first day of a month](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generate-first-day-of-a-month)
 * [Generate last day of a month](https://github.com/kn-kn/python-guide/wiki/Working-With-Dates/#generate-last-day-of-a-month)
 
 ## Importing Excel and CSV files with Dates
@@ -160,7 +160,7 @@ Create a new column based on the dates of another using `np.where()`
 
 ## Generating First/Last days of a month
 
-### Generate final day of a month
+### Generate first day of a month
 
 Lets generate todays' date:
 
